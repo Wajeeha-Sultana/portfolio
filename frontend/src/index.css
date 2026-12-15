@@ -1,0 +1,469 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════
+   CSS CUSTOM PROPERTIES — design token layer
+   All Tailwind classes derive from these; direct CSS references
+   this layer too.
+═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Palette */
+  --color-void:          #080C10;
+  --color-diffraction:   #E8F0FE;
+  --color-lattice:       #C9D6E8;
+  --color-signal:        #4FACFE;
+  --color-signal-dark:   #2D7DD2;
+  --color-peak:          #F5F7FA;
+
+  /* Surface layers (dark) */
+  --surface-0:  #080C10;
+  --surface-1:  #0F1419;
+  --surface-2:  #161D26;
+  --surface-3:  #1E2830;
+
+  /* Text */
+  --text-primary-dark:  #E8F0FE;
+  --text-muted-dark:    #8899AA;
+  --text-primary-light: #0D1117;
+  --text-muted-light:   #5A6B7A;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  /* Transitions */
+  --ease-out-expo:     cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out-circ:  cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  --duration-fast:     180ms;
+  --duration-base:     320ms;
+  --duration-slow:     560ms;
+
+  /* Layout */
+  --container-max: 1280px;
+  --gutter:        clamp(1rem, 4vw, 2rem);
+  --section-gap:   clamp(5rem, 10vw, 8rem);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE RESET
+═══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Dark mode defaults */
+.dark body {
+  background-color: var(--color-void);
+  color: var(--text-primary-dark);
+}
+
+/* Light mode defaults */
+body {
+  background-color: var(--color-diffraction);
+  color: var(--text-primary-light);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════════════════════════════ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+h1 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; }
+h2 { font-size: clamp(1.375rem, 2.5vw, 2rem); line-height: 1.2; }
+h3 { font-size: clamp(1.125rem, 1.8vw, 1.375rem); line-height: 1.3; }
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FOCUS — accessible keyboard navigation
+═══════════════════════════════════════════════════════════════ */
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLLBAR — styled to match the dark aesthetic
+═══════════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface-0); }
+::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-signal-dark); }
+
+/* ═══════════════════════════════════════════════════════════════
+   CUSTOM CURSOR — replaced by React component on desktop
+═══════════════════════════════════════════════════════════════ */
+
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SECTION LAYOUT — container and section spacing
+═══════════════════════════════════════════════════════════════ */
+
+.container-main {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+section {
+  padding-block: var(--section-gap);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SECTION DIVIDER — full-bleed horizontal rule
+═══════════════════════════════════════════════════════════════ */
+
+.section-divider {
+  width: 100%;
+  border: none;
+  border-top: 1px solid;
+  margin: 0;
+}
+
+.dark .section-divider  { border-color: rgba(201, 214, 232, 0.1); }
+.section-divider         { border-color: rgba(45, 125, 210, 0.15); }
+
+/* ═══════════════════════════════════════════════════════════════
+   SIGNAL ACCENT — the one accent color, used sparingly
+═══════════════════════════════════════════════════════════════ */
+
+.text-signal { color: var(--color-signal); }
+.dark .text-signal { color: var(--color-signal); }
+.text-signal       { color: var(--color-signal-dark); }
+
+.bg-signal { background-color: var(--color-signal); }
+
+/* ═══════════════════════════════════════════════════════════════
+   CARD — shared card styles
+═══════════════════════════════════════════════════════════════ */
+
+.card {
+  border-radius: 2px;
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-out-expo);
+}
+
+.dark .card {
+  background-color: var(--surface-1);
+  box-shadow: 0 0 0 1px rgba(201, 214, 232, 0.08), 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.card {
+  background-color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(201, 214, 232, 0.6), 0 4px 24px rgba(45, 125, 210, 0.06);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.dark .card:hover {
+  box-shadow: 0 0 0 1px rgba(79, 172, 254, 0.2), 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TAG CHIP
+═══════════════════════════════════════════════════════════════ */
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.625rem;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.dark .tag-chip {
+  background-color: rgba(79, 172, 254, 0.08);
+  border-color: rgba(79, 172, 254, 0.2);
+  color: var(--color-signal);
+}
+
+.tag-chip {
+  background-color: rgba(45, 125, 210, 0.06);
+  border-color: rgba(45, 125, 210, 0.2);
+  color: var(--color-signal-dark);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════════════════ */
+
+.nav-pill {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid;
+  border-radius: 9999px;
+  transition:
+    background var(--duration-base) ease,
+    border-color var(--duration-base) ease,
+    box-shadow var(--duration-base) ease;
+}
+
+.dark .nav-pill {
+  background-color: rgba(8, 12, 16, 0.8);
+  border-color: rgba(201, 214, 232, 0.1);
+}
+
+.nav-pill {
+  background-color: rgba(232, 240, 254, 0.85);
+  border-color: rgba(201, 214, 232, 0.5);
+  box-shadow: 0 2px 12px rgba(45, 125, 210, 0.08);
+}
+
+.dark .nav-pill.scrolled {
+  background-color: rgba(8, 12, 16, 0.95);
+  border-color: rgba(79, 172, 254, 0.15);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+.nav-pill.scrolled {
+  background-color: rgba(232, 240, 254, 0.98);
+  box-shadow: 0 4px 24px rgba(45, 125, 210, 0.12);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLL PROGRESS BAR
+═══════════════════════════════════════════════════════════════ */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-signal), rgba(79, 172, 254, 0.4));
+  transform-origin: left;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO GRID BACKGROUND
+═══════════════════════════════════════════════════════════════ */
+
+.hero-grid-bg {
+  background-size: 48px 48px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dark .hero-grid-bg {
+  background-image:
+    linear-gradient(rgba(79, 172, 254, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 172, 254, 0.04) 1px, transparent 1px);
+}
+
+.hero-grid-bg {
+  background-image:
+    linear-gradient(rgba(45, 125, 210, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 125, 210, 0.05) 1px, transparent 1px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   XRD CHART — D3 chart container
+═══════════════════════════════════════════════════════════════ */
+
+.xrd-chart {
+  width: 100%;
+  height: 100%;
+}
+
+.xrd-chart .axis text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--text-muted-dark);
+}
+
+.xrd-chart .axis line,
+.xrd-chart .axis path {
+  stroke: rgba(201, 214, 232, 0.15);
+}
+
+.xrd-chart .grid line {
+  stroke: rgba(201, 214, 232, 0.05);
+  stroke-dasharray: 2, 4;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   KATEX — physics equations
+═══════════════════════════════════════════════════════════════ */
+
+.katex { font-size: 1em; }
+.katex-display { overflow-x: auto; padding-block: 0.5rem; }
+
+/* ═══════════════════════════════════════════════════════════════
+   ABOUT TIMELINE — scroll story chapters
+═══════════════════════════════════════════════════════════════ */
+
+.chapter-marker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-signal);
+  opacity: 0.8;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BUTTON STYLES
+═══════════════════════════════════════════════════════════════ */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.5rem;
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  background-color: var(--color-signal);
+  color: var(--color-void);
+  transition: all var(--duration-fast) ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #6FC3FE;
+  transform: translateY(-1px);
+}
+
+.dark .btn-primary { color: var(--color-void); }
+.btn-primary       { background-color: var(--color-signal-dark); color: #fff; }
+.btn-primary:hover { background-color: var(--color-signal); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.5rem;
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  background-color: transparent;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+}
+
+.dark .btn-outline {
+  border-color: rgba(201, 214, 232, 0.25);
+  color: var(--text-primary-dark);
+}
+
+.btn-outline {
+  border-color: rgba(45, 125, 210, 0.3);
+  color: var(--text-primary-light);
+}
+
+.dark .btn-outline:hover {
+  border-color: var(--color-signal);
+  color: var(--color-signal);
+  background-color: rgba(79, 172, 254, 0.06);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-signal-dark);
+  color: var(--color-signal-dark);
+  background-color: rgba(45, 125, 210, 0.04);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CONTACT FORM
+═══════════════════════════════════════════════════════════════ */
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  outline: none;
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+  border: 1px solid;
+}
+
+.dark .form-input {
+  background-color: var(--surface-1);
+  border-color: rgba(201, 214, 232, 0.12);
+  color: var(--text-primary-dark);
+}
+
+.form-input {
+  background-color: #fff;
+  border-color: rgba(201, 214, 232, 0.6);
+  color: var(--text-primary-light);
+}
+
+.dark .form-input::placeholder { color: var(--text-muted-dark); }
+.form-input::placeholder        { color: var(--text-muted-light); }
+
+.dark .form-input:focus {
+  border-color: var(--color-signal);
+  box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.12);
+}
+
+.form-input:focus {
+  border-color: var(--color-signal-dark);
+  box-shadow: 0 0 0 3px rgba(45, 125, 210, 0.1);
+}
